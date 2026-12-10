@@ -108,13 +108,25 @@ The main overlay stays compact by default and organizes live telemetry into **fi
 
 ---
 
-## Dedicated Details Window (`⚙`)
+## Granular Customization, Settings & Per-GPU Processes
+
+<p align="center">
+  <img src="docs/images/customization-and-settings.png" alt="SdrogoMonitoring v1.9.1 — Customize Widget, Compact Settings, Binary Delta Updates & Per-GPU Top Processes" width="100%">
+</p>
+
+- **Customize Widget (`⚙ → Customize Widget...`)**: Per-component cards (**GPU & FPS**, **CPU**, **RAM**, **SSD / Storage**) letting you toggle whole sections, individual metrics (`Usage %`, `Temperature °C`, `Capacity GB`, `DIMM details`, `Free / Total space`), individual GPUs (dedicated + integrated), individual SSD drives, and the ETW FPS counter + `FPS Exclusions...` dialog.
+- **Compact Dark Settings (`⚙ → Settings...`)**: Live opacity slider (`40%–100%`), quick refresh interval pills (`1s`–`5s`), UAC-free **Start with Windows** switch, and **inline update status** (no extra popup when already up to date).
+- **Per-GPU Top Processes (DXGI LUID)**: When 2 or more GPUs are enabled, SdrogoMonitoring automatically maps each WDDM counter `luid_0x...` to its physical DXGI adapter and separates Top 5 GPU processes **card-by-card per GPU** with zero extra WMI queries.
+
+---
+
+## Dedicated Details Window (`⚙ → Details, Processes & Charts...`)
 
 <p align="center">
   <img src="docs/images/details-window-live.png" alt="Dedicated Details Window Tab 1 — Power, Sparklines, FPS, Fans & SSD Health" width="100%">
 </p>
 
-Click **`⚙`** in the widget header (or via the context menu) to open the 3-tab live analytics window:
+Open **`⚙ → Details, Processes & Charts...`** for the full 3-tab live analytics window:
 
 ### Tab 1 — Power, Cooling & Health (Live)
 - **Session Bar**: Tracks active session duration (`hh:mm:ss`) with a 1-click **`↺ Reset Peaks`** button.
@@ -123,7 +135,7 @@ Click **`⚙`** in the widget header (or via the context menu) to open the 3-tab
 - **GPU Details, Fans & SSD Health**: Complete VRAM/clock/Hot Spot breakdown per GPU, 2-column live fan speed grid (`RPM / %`), and SMART health + Read/Write/Activity stats for every SSD.
 
 ### Tab 2 — Top Processes (GPU / CPU / RAM)
-- Full-size live ranking of the top 5 consumers for **GPU** (WDDM 2.0+ utilization `%` + dedicated VRAM, compatible with NVIDIA, AMD, Intel, and Qualcomm Adreno), **CPU** (`TotalProcessorTime` delta), and **RAM** (Working Set).
+- Full-size live ranking of the top 5 consumers for **GPU** (separated **per active GPU** via DXGI LUID + WDDM 2.0+ utilization `%` & dedicated VRAM — compatible with NVIDIA, AMD, Intel, and Qualcomm Adreno), **CPU** (`TotalProcessorTime` delta), and **RAM** (Working Set).
 - Persistent **`Group by app`** toggle (Task Manager-style grouping for multi-process apps like Edge, Chrome, or Discord).
 - **Click any process row** to open its executable folder directly in File Explorer.
 
@@ -166,7 +178,7 @@ SdrogoMonitoring updates itself directly from this public GitHub Releases reposi
 Every release ships with a `SHA256SUMS.txt` file. To manually verify a downloaded executable in PowerShell:
 
 ```powershell
-Get-FileHash .\SdrogoMonitoring-v1.9.exe -Algorithm SHA256
+Get-FileHash .\SdrogoMonitoring-v1.9.1.exe -Algorithm SHA256
 ```
 
 Compare the output hash against the corresponding line in `SHA256SUMS.txt` from the release page.
@@ -176,8 +188,12 @@ Compare the output hash against the corresponding line in `SHA256SUMS.txt` from 
 ## Version History
 
 <details>
-<summary><strong>Click to expand release changelog (v1.9 → v1.0)</strong></summary>
+<summary><strong>Click to expand release changelog (v1.9.1 → v1.0)</strong></summary>
 
+- **v1.9.1**:
+  - **Per-GPU Top 5 Processes (`DxgiAdapterResolver`)**: Maps each WDDM counter LUID to its physical DXGI adapter (zero extra WMI queries) so multi-GPU setups show dedicated Top 5 process lists **per active GPU** both in Tab 2 (*Top Processes*) and in the widget's GPU drawer.
+  - **Inline Update Status in Settings**: Clicking **Check now** in **Settings** reports checking / already up-to-date / errors directly inside the Updates card without spawning an extra dialog.
+  - **Resource Optimizations**: Skips GPU hardware polling completely when the GPU section is hidden (and Details closed), skips per-process CPU time queries when only the GPU or RAM inline drawer is expanded, caches DXGI adapter LUIDs & WMI scope, and reuses process sampling buffers to cut GC allocations (`168/168` xUnit tests).
 - **v1.9**:
   - **Redesigned `⚙` Menu & No Widget Right-Click Menu**: Clicking `⚙` opens a clean 4-item dark dropdown (**Details, Processes & Charts...**, **Customize Widget...**, **Settings...**, **Exit**) while keeping all 5 quick header controls (`⊟`, `📌`, `🔓`, `⚙`, `—`).
   - **Granular Widget Customization (`CustomizeWidgetWindow`)**: Per-component cards (**GPU & FPS**, **CPU**, **RAM**, **SSD / Storage**) with section toggles, per-metric checklists (`Usage %`, `Temperature °C`, `Capacity GB`, `DIMM details`, `Free/Total space`), individual GPU & SSD checkboxes, **Show FPS (ETW)** toggle + **FPS Exclusions...** shortcut, and **↺ Defaults**.
