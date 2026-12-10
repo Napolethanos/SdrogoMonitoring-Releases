@@ -43,14 +43,15 @@ Grab the latest binary for your architecture from the [**Releases**](https://git
 
 | File | Architecture | Target Systems | Notes |
 | :--- | :--- | :--- | :--- |
-| **`SdrogoMonitoring-vX.Y.Z.exe`** | `win-x64` | Windows 10 / 11 (Intel & AMD desktops/laptops) | Single portable `.exe`, self-contained |
-| **`SdrogoMonitoring-vX.Y.Z-arm64.exe`** | `win-arm64` | Windows 11 ARM64 (Qualcomm Snapdragon X / 8cx) | Native ARM64 binary, zero PawnIO prompts |
-| **`SHA256SUMS.txt`** | Checksums | All systems | Official SHA-256 hashes (also checked automatically by the updater) |
+| **`SdrogoMonitoring-vX.Y.exe`** | `win-x64` | Windows 10 / 11 (Intel & AMD desktops/laptops) | Single portable `.exe`, self-contained |
+| **`SdrogoMonitoring-vX.Y-arm64.exe`** | `win-arm64` | Windows 11 ARM64 (Qualcomm Snapdragon X / 8cx) | Native ARM64 binary, zero PawnIO prompts |
+| **`SdrogoMonitoring-vOLD-to-vNEW.*.delta`** | Delta Patch | Existing installations | Lightweight binary delta patch (~300–500 KB) used automatically by the in-app updater |
+| **`SHA256SUMS.txt`** | Checksums | All systems | Official SHA-256 hashes (verified automatically by the updater) |
 
 1. Place the `.exe` in any folder you like (for example `C:\Tools\SdrogoMonitoring\`).
 2. Run it — the widget requests Administrator privileges so it can read hardware thermal sensors (CPU, RAM DIMMs, NVMe/SATA SMART).
-3. Drag it anywhere on any monitor; position, opacity (`Ctrl + Mouse Wheel`), view mode, and preferences are saved automatically in `%LocalAppData%\SdrogoMonitoring\settings.json`.
-4. Right-click the widget (or its System Tray icon) to enable **Start with Windows** (elevated via Task Scheduler with no UAC prompt at logon).
+3. Drag it anywhere on any monitor; position, opacity (`Ctrl + Mouse Wheel` or **Settings**), visible sections/metrics/devices, and preferences are saved automatically in `%LocalAppData%\SdrogoMonitoring\settings.json`.
+4. Click **`⚙`** in the widget header (or right-click the System Tray icon) to open **Details, Processes & Charts**, **Customize Widget**, or **Settings** (including UAC-free **Start with Windows**).
 
 ---
 
@@ -59,19 +60,19 @@ Grab the latest binary for your architecture from the [**Releases**](https://git
 The main overlay stays compact by default and organizes live telemetry into **five clear blocks**:
 
 ### 1. Header Bar & Quick Controls
-- **Live Status Dot + Version Badge**: Displays `SDROGO MONITORING` alongside the current version pill (`v1.8.2`). When a newer release is published here, a subtle emerald **`↑ vX.Y`** pill appears next to it for 1-click updating.
+- **Live Status Dot + Version Badge**: Displays `SDROGO MONITORING` alongside the current version pill (`v1.9`). When a newer release is published here, a subtle emerald **`⬆ vX.Y`** pill replaces it for 1-click updating.
 - **`⊟ / ⊞` Super Compact Mode**: Instantly hides RAM DIMM details and the SSD section (closing open drawers) to leave only GPU, CPU, and RAM usage.
 - **`📌` Always on Top**: Keeps the overlay above windows and borderless games, protected by an independent 2-second Win32 visibility & Z-order watchdog.
 - **`🔒` Lock Position**: Prevents accidental dragging once positioned.
-- **`⚙` Details & Diagnostics Window**: Opens the full 3-tab analytics window (live sparklines, Wattage, fans, Top 5 Processes, diagnostics).
+- **`⚙` Unified Dark Menu**: Opens a clean 4-item dark dropdown menu (**Details, Processes & Charts...**, **Customize Widget...**, **Settings...**, and **Exit** — no hidden right-click menu on the widget).
 - **`—` Hide to System Tray**: Minimizes cleanly to the dark-themed tray icon (always hidden from `Alt+Tab` via `WS_EX_TOOLWINDOW`) and automatically slows background polling to save CPU.
 
 ### 2. GPU Section + Anti-Cheat Safe ETW FPS Bar
-- **Smart Dedicated-GPU Selection**: Automatically hides integrated GPUs whenever a discrete GPU is present (displaying only your dedicated GPU and skipping unnecessary iGPU sensor polling). On laptops or ARM64 devices with a single GPU (discrete or integrated), it always shows the available GPU.
+- **Smart Dedicated-GPU Selection + Per-GPU Customization**: Hides integrated GPUs by default whenever a discrete GPU is present (while always displaying the single available GPU on laptops/ARM64). From **`⚙ → Customize Widget...`**, you can enable/disable individual GPUs (including showing both dedicated and integrated GPUs side by side) as well as individual metrics (`Usage %`, `Temperature °C`).
 - **Automatic FPS & Frametime Strip**: Appears automatically at the bottom of the GPU card **only when a real 3D game or graphics app is rendering** — stays completely hidden on the desktop.
   - Powered by native Windows **ETW** (`DXGI` + `D3D9` + `DxgKrnl` via `Microsoft.Diagnostics.Tracing.TraceEvent`) — **zero DLL injection** and safe with anti-cheat systems.
-  - Intelligently filters out web browsers, `msedgewebview2`, Wallpaper Engine, Discord, Spotify, Office apps, and game launchers — plus a built-in **`FPS Exclusions...`** dark dialog (from the right-click / tray menu) where you can type any process name (e.g., `OCCT`) or pick it in 1 click from recently FPS-detected & running apps.
-  - Hover for session **Average**, **1% low**, and **0.1% low** FPS. Can be toggled off from the right-click menu (completely stops the ETW session for `0%` overhead).
+  - Intelligently filters out web browsers, `msedgewebview2`, Wallpaper Engine, Discord, Spotify, Office apps, and game launchers — plus a built-in **`FPS Exclusions...`** dark dialog (inside **Customize Widget**) where you can type any process name (e.g., `OCCT`) or pick it in 1 click from recently FPS-detected & running apps.
+  - Hover for session **Average**, **1% low**, and **0.1% low** FPS. Can be toggled off in **Customize Widget** (completely stops the ETW session for `0%` overhead).
 - **Expandable Drawer (`▾`)**: Reveals dedicated **VRAM** bar, **Power (`W`)**, **Hot Spot (`°C`)**, **Core Clock (`MHz`)**, **Fan speed (`RPM / %`)**, and live **Top 5 GPU Processes**.
 
 ### 3. CPU Section
@@ -137,12 +138,12 @@ Click **`⚙`** in the widget header (or via the context menu) to open the 3-tab
   <img src="docs/images/top-processes-and-updater.png" alt="Top 5 Processes Tab and In-App GitHub Auto-Updater Flow" width="100%">
 </p>
 
-### In-App Auto-Updater
-Starting from **`v1.8.2`**, SdrogoMonitoring updates itself directly from this public GitHub Releases repository — **no GitHub account, token, or installer needed**:
+### In-App Auto-Updater (with Binary Delta Patching)
+SdrogoMonitoring updates itself directly from this public GitHub Releases repository — **no GitHub account, token, or installer needed**:
 
-1. **Silent Background Check**: Checks `/releases/latest` 8 seconds after launch and every 6 hours (plus manual **`Check for updates...`** in the context menu and tray menu). Ignores drafts and prereleases.
-2. **Automatic Architecture Matching**: Automatically picks `SdrogoMonitoring-vX.Y.Z.exe` (`x64`) or `SdrogoMonitoring-vX.Y.Z-arm64.exe` (`ARM64`).
-3. **Cryptographic & Binary Verification**: Streams the download with a live progress bar, checks the Windows PE (`MZ`) header & minimum size, and verifies the **SHA-256** digest against `SHA256SUMS.txt`.
+1. **Silent Background Check**: Checks `/releases/latest` 8 seconds after launch and every 6 hours (plus manual **`Check now`** inside **`⚙ → Settings...`**). Ignores drafts and prereleases.
+2. **Binary Delta Updates (~300–500 KB) + Automatic Full Fallback**: Starting from `v1.9`, when a matching `.delta` patch is available for your current version and architecture (`x64` or `ARM64`), the updater downloads only the ~0.5% binary diff, reconstructs the new `.exe` locally against your read-only executable, and verifies both source and target **SHA-256** hashes. If you skipped versions or anything mismatches, it **seamlessly falls back** to downloading the full portable `.exe`.
+3. **Cryptographic & Binary Verification**: Streams the download with live progress, validates the Windows PE (`MZ`) header & minimum size, and verifies the **SHA-256** digest against `SHA256SUMS.txt`.
 4. **Atomic Self-Swap**: Replaces the executable in place via an isolated UTF-8 PowerShell script, removes the previous versioned `.exe`, preserves `settings.json`, restarts with `--restarting`, and auto-updates the Windows Startup scheduled task to the new filename.
 
 ---
@@ -165,7 +166,7 @@ Starting from **`v1.8.2`**, SdrogoMonitoring updates itself directly from this p
 Every release ships with a `SHA256SUMS.txt` file. To manually verify a downloaded executable in PowerShell:
 
 ```powershell
-Get-FileHash .\SdrogoMonitoring-v1.8.5.exe -Algorithm SHA256
+Get-FileHash .\SdrogoMonitoring-v1.9.exe -Algorithm SHA256
 ```
 
 Compare the output hash against the corresponding line in `SHA256SUMS.txt` from the release page.
@@ -175,8 +176,14 @@ Compare the output hash against the corresponding line in `SHA256SUMS.txt` from 
 ## Version History
 
 <details>
-<summary><strong>Click to expand release changelog (v1.8.5 → v1.0)</strong></summary>
+<summary><strong>Click to expand release changelog (v1.9 → v1.0)</strong></summary>
 
+- **v1.9**:
+  - **Redesigned `⚙` Menu & No Widget Right-Click Menu**: Clicking `⚙` opens a clean 4-item dark dropdown (**Details, Processes & Charts...**, **Customize Widget...**, **Settings...**, **Exit**) while keeping all 5 quick header controls (`⊟`, `📌`, `🔓`, `⚙`, `—`).
+  - **Granular Widget Customization (`CustomizeWidgetWindow`)**: Per-component cards (**GPU & FPS**, **CPU**, **RAM**, **SSD / Storage**) with section toggles, per-metric checklists (`Usage %`, `Temperature °C`, `Capacity GB`, `DIMM details`, `Free/Total space`), individual GPU & SSD checkboxes, **Show FPS (ETW)** toggle + **FPS Exclusions...** shortcut, and **↺ Defaults**.
+  - **Compact Dark Settings Dialog (`SettingsWindow`)**: Live opacity slider (`40%–100%`), refresh interval pill buttons (`1s–5s`), async **Start with Windows** toggle switch, and **Updates** status & check card.
+  - **Binary Delta Auto-Updater (`BinaryDeltaPatcher`)**: Zero-dependency `SDGD1 + GZip` patcher reducing future updates from ~76 MB to ~300–500 KB with bit-for-bit source & target SHA-256 verification and silent fallback to the full `.exe`.
+  - **Static WPF Safety Test Suite (`WpfStaticSafetyTests`)**: Expanded automated test suite to 167 tests covering WPF constructor initialization safety, numeric format strings, XAML resources/handlers, and binary delta patching.
 - **v1.8.5**: Hotfix for a crash when opening the `⚙` Details window (`NullReferenceException` triggered during XAML `InitializeComponent` before callback initialization), hardened dialog openers, and added automatic crash logging (`%LocalAppData%\SdrogoMonitoring\crash.log`).
 - **v1.8.4**: Windows theme-adaptive update dialog (`UpdatePromptWindow`, auto-switching between Dark and Light mode including native DWM titlebar) with clean plain-text changelog formatting, fixed header layout when an update badge is shown (replaces version pill + extra breathing room), and fixed `:0.0` decimal formatting for update size (`76.3 MB`) and RAM process tooltips.
 - **v1.8.3**: Automatic dedicated-only GPU filtering when 2+ GPUs are detected (hiding the integrated GPU while always keeping the single available GPU on single-GPU / laptop / ARM64 systems) + Dark **`FPS Exclusions...`** dialog with manual input and a searchable picker of recently FPS-detected & running apps, persisted in `settings.json`.
