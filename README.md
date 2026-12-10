@@ -165,7 +165,7 @@ Starting from **`v1.8.2`**, SdrogoMonitoring updates itself directly from this p
 Every release ships with a `SHA256SUMS.txt` file. To manually verify a downloaded executable in PowerShell:
 
 ```powershell
-Get-FileHash .\SdrogoMonitoring-v1.8.4.exe -Algorithm SHA256
+Get-FileHash .\SdrogoMonitoring-v1.8.5.exe -Algorithm SHA256
 ```
 
 Compare the output hash against the corresponding line in `SHA256SUMS.txt` from the release page.
@@ -175,8 +175,9 @@ Compare the output hash against the corresponding line in `SHA256SUMS.txt` from 
 ## Version History
 
 <details>
-<summary><strong>Click to expand release changelog (v1.8.4 → v1.0)</strong></summary>
+<summary><strong>Click to expand release changelog (v1.8.5 → v1.0)</strong></summary>
 
+- **v1.8.5**: Hotfix for a crash when opening the `⚙` Details window (`NullReferenceException` triggered during XAML `InitializeComponent` before callback initialization), hardened dialog openers, and added automatic crash logging (`%LocalAppData%\SdrogoMonitoring\crash.log`).
 - **v1.8.4**: Windows theme-adaptive update dialog (`UpdatePromptWindow`, auto-switching between Dark and Light mode including native DWM titlebar) with clean plain-text changelog formatting, fixed header layout when an update badge is shown (replaces version pill + extra breathing room), and fixed `:0.0` decimal formatting for update size (`76.3 MB`) and RAM process tooltips.
 - **v1.8.3**: Automatic dedicated-only GPU filtering when 2+ GPUs are detected (hiding the integrated GPU while always keeping the single available GPU on single-GPU / laptop / ARM64 systems) + Dark **`FPS Exclusions...`** dialog with manual input and a searchable picker of recently FPS-detected & running apps, persisted in `settings.json`.
 - **v1.8.2**: In-app GitHub Releases auto-updater (`x64`/`ARM64` auto-selection, streaming progress bar, PE + `SHA256SUMS.txt` integrity check, atomic swap + auto-restart, update badge `↑ vX.Y`).
