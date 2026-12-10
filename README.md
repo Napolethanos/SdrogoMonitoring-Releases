@@ -9,28 +9,29 @@
 [![Runtime](https://img.shields.io/badge/.NET%2010-Self--Contained%20WPF-1E293B?style=for-the-badge&color=A78BFA)](#download--quick-start)
 [![Integrity](https://img.shields.io/badge/SHA--256-Verified-064E3B?style=for-the-badge&color=34D399)](#verify-checksums)
 
-[**Download Latest Release**](https://github.com/Napolethanos/SdrogoMonitoring-Releases/releases/latest) · [**Widget Sections**](#widget-sections-explained) · [**Display Modes**](#display-modes--inline-drawers) · [**Details Window**](#dedicated-details-window-) · [**Auto-Updater**](#in-app-auto-updater)
+[**Download Latest Release**](https://github.com/Napolethanos/SdrogoMonitoring-Releases/releases/latest) · [**Widget Sections**](#widget-sections-explained) · [**Customization & Settings**](#granular-customization-settings--per-gpu-processes) · [**Details Window**](#dedicated-details-window---details-processes--charts) · [**Delta Auto-Updater**](#in-app-auto-updater-with-binary-delta-patching)
 
 </div>
 
 <p align="center">
-  <img src="docs/images/hero-widget-overview.png" alt="SdrogoMonitoring v1.8.2 Desktop Widget Anatomy" width="100%">
+  <img src="docs/images/hero-widget-overview.png" alt="SdrogoMonitoring Desktop Widget Anatomy" width="100%">
 </p>
 
 ---
 
 ## Overview
 
-**SdrogoMonitoring** is a native Windows desktop telemetry overlay written in **C# / WPF on .NET 10**. It is distributed as a **single portable self-contained executable** (~77 MB, zero external dependencies, no installer required) with native builds for both **Windows x64** and **Windows 11 ARM64 (Snapdragon)**.
+**SdrogoMonitoring** is a native Windows desktop telemetry overlay written in **C# / WPF on .NET 10**. It is distributed as a **single portable self-contained executable** (~76 MB, zero external dependencies, no installer required) with native builds for both **Windows x64** and **Windows 11 ARM64 (Snapdragon)**.
 
-Designed to stay unobtrusive on your desktop while remaining reliable across gaming sessions, multi-monitor setups, standby cycles, and laptops, it combines hardware-level telemetry (`LibreHardwareMonitorLib` + signed **PawnIO** driver + native Win32/WMI/WDDM fallbacks) with an **anti-cheat safe ETW FPS monitor** and an **in-app GitHub auto-updater**.
+Designed to stay unobtrusive on your desktop while remaining reliable across gaming sessions, multi-monitor setups, standby cycles, and laptops, it combines hardware-level telemetry (`LibreHardwareMonitorLib` + signed **PawnIO** driver + native Win32/WMI/WDDM/DXGI fallbacks) with an **anti-cheat safe ETW FPS monitor**, **granular customization**, and an **in-app binary delta auto-updater**.
 
 ### Table of Contents
 - [Download & Quick Start](#download--quick-start)
 - [Widget Sections Explained](#widget-sections-explained)
 - [Display Modes & Inline Drawers](#display-modes--inline-drawers)
-- [Dedicated Details Window (`⚙`)](#dedicated-details-window-)
-- [Top 5 Processes & In-App Auto-Updater](#top-5-processes--in-app-auto-updater)
+- [Granular Customization, Settings & Per-GPU Processes](#granular-customization-settings--per-gpu-processes)
+- [Dedicated Details Window (`⚙ → Details, Processes & Charts...`)](#dedicated-details-window---details-processes--charts)
+- [Top 5 Processes & In-App Delta Auto-Updater](#top-5-processes--in-app-auto-updater)
 - [Hardware Compatibility & System Reliability](#hardware-compatibility--system-reliability)
 - [Verify Checksums](#verify-checksums)
 - [Version History](#version-history)
@@ -43,9 +44,9 @@ Grab the latest binary for your architecture from the [**Releases**](https://git
 
 | File | Architecture | Target Systems | Notes |
 | :--- | :--- | :--- | :--- |
-| **`SdrogoMonitoring-vX.Y.exe`** | `win-x64` | Windows 10 / 11 (Intel & AMD desktops/laptops) | Single portable `.exe`, self-contained |
-| **`SdrogoMonitoring-vX.Y-arm64.exe`** | `win-arm64` | Windows 11 ARM64 (Qualcomm Snapdragon X / 8cx) | Native ARM64 binary, zero PawnIO prompts |
-| **`SdrogoMonitoring-vOLD-to-vNEW.*.delta`** | Delta Patch | Existing installations | Lightweight binary delta patch (~300–500 KB) used automatically by the in-app updater |
+| **`SdrogoMonitoring-vX.Y.Z.exe`** | `win-x64` | Windows 10 / 11 (Intel & AMD desktops/laptops) | Single portable `.exe`, self-contained |
+| **`SdrogoMonitoring-vX.Y.Z-arm64.exe`** | `win-arm64` | Windows 11 ARM64 (Qualcomm Snapdragon X / 8cx) | Native ARM64 binary, zero PawnIO prompts |
+| **`SdrogoMonitoring-vOLD-to-vNEW.*.delta`** | Delta Patch | Existing installations | Lightweight binary delta patch (~180 KB) used automatically by the in-app updater |
 | **`SHA256SUMS.txt`** | Checksums | All systems | Official SHA-256 hashes (verified automatically by the updater) |
 
 1. Place the `.exe` in any folder you like (for example `C:\Tools\SdrogoMonitoring\`).
@@ -60,7 +61,7 @@ Grab the latest binary for your architecture from the [**Releases**](https://git
 The main overlay stays compact by default and organizes live telemetry into **five clear blocks**:
 
 ### 1. Header Bar & Quick Controls
-- **Live Status Dot + Version Badge**: Displays `SDROGO MONITORING` alongside the current version pill (`v1.9`). When a newer release is published here, a subtle emerald **`⬆ vX.Y`** pill replaces it for 1-click updating.
+- **Live Status Dot + Version Badge**: Displays `SDROGO MONITORING` alongside the current version pill (`v1.9.1`). When a newer release is published here, a subtle emerald **`⬆ vX.Y`** pill replaces it for 1-click updating.
 - **`⊟ / ⊞` Super Compact Mode**: Instantly hides RAM DIMM details and the SSD section (closing open drawers) to leave only GPU, CPU, and RAM usage.
 - **`📌` Always on Top**: Keeps the overlay above windows and borderless games, protected by an independent 2-second Win32 visibility & Z-order watchdog.
 - **`🔒` Lock Position**: Prevents accidental dragging once positioned.
@@ -73,10 +74,10 @@ The main overlay stays compact by default and organizes live telemetry into **fi
   - Powered by native Windows **ETW** (`DXGI` + `D3D9` + `DxgKrnl` via `Microsoft.Diagnostics.Tracing.TraceEvent`) — **zero DLL injection** and safe with anti-cheat systems.
   - Intelligently filters out web browsers, `msedgewebview2`, Wallpaper Engine, Discord, Spotify, Office apps, and game launchers — plus a built-in **`FPS Exclusions...`** dark dialog (inside **Customize Widget**) where you can type any process name (e.g., `OCCT`) or pick it in 1 click from recently FPS-detected & running apps.
   - Hover for session **Average**, **1% low**, and **0.1% low** FPS. Can be toggled off in **Customize Widget** (completely stops the ETW session for `0%` overhead).
-- **Expandable Drawer (`▾`)**: Reveals dedicated **VRAM** bar, **Power (`W`)**, **Hot Spot (`°C`)**, **Core Clock (`MHz`)**, **Fan speed (`RPM / %`)**, and live **Top 5 GPU Processes**.
+- **Independent Expandable Drawer (`▾`) per GPU**: Each visible GPU has its own independent drawer revealing its **VRAM** bar, **Power (`W`)**, **Hot Spot (`°C`)**, **Core Clock (`MHz`)**, **Fan speed (`RPM / %`)**, and its own live **Top 5 GPU Processes** (matched via DXGI LUID).
 
 ### 3. CPU Section
-- Displays a clean shortened CPU model (e.g., `Core i5-13600KF`, `Ryzen 7 7800X3D`, `Snapdragon X Elite`), real-time utilization `%`, progress bar, and package temperature `°C`.
+- Displays a clean shortened CPU model (e.g., `Core i5-13600KF`, `Ryzen 7 7800X3D`, `Snapdragon X Elite`), real-time utilization `%`, progress bar, and package temperature `°C` (each metric independently toggleable).
 - **Expandable Drawer (`▾`)**: Shows **Power (`W`)**, **Clock (`GHz`)**, **VCore (`V`)**, and live **Top 5 CPU Processes**.
 
 ### 4. RAM Section
@@ -86,7 +87,7 @@ The main overlay stays compact by default and organizes live telemetry into **fi
 - **Expandable Drawer (`▾`)**: Shows live **Top 5 RAM Processes** by Working Set.
 
 ### 5. SSD / Storage Section
-- Lists every connected NVMe and SATA drive with its **Windows drive letter (`C:`, `D:`, ...)**, model name, and live temperature `°C`.
+- Lists every connected NVMe and SATA drive (individually toggleable in **Customize Widget**) with its **Windows drive letter (`C:`, `D:`, ...)**, model name, and live temperature `°C`.
 - **File Explorer-Matching Free Space**: Progress bar + exact free/total readout (`237 GB free / 464 GB`) using `Math.Floor` truncation to match Windows File Explorer.
 - **Expandable Drawer (`▾`)**: Displays remaining **SMART/NVMe Health (`%`)** and real-time **Read / Write speeds (`R` / `W`)**.
 
@@ -99,11 +100,11 @@ The main overlay stays compact by default and organizes live telemetry into **fi
 </p>
 
 - **Standard View**: Balanced desktop view with GPU, CPU, RAM DIMM temperatures, and all SSDs.
-- **Super Compact Mode (`⊟ / ⊞`)**: One-click minimalist overlay keeping only GPU (`%`, `°C`, `FPS`), CPU (`%`, `°C`), and RAM (`GB`, `%`) — persisted across reboots. You can also toggle RAM details and SSD visibility independently from the right-click dark context menu.
+- **Super Compact Mode (`⊟ / ⊞`)**: One-click minimalist overlay keeping only GPU (`%`, `°C`, `FPS`), CPU (`%`, `°C`), and RAM (`GB`, `%`) — persisted across reboots. For fine-grained control over every section, metric, GPU, and SSD, open **`⚙ → Customize Widget...`**.
 - **On-Demand Inline Drawers (`▾`)**: Closed by default so the widget stays sleek and consumes **0% extra CPU/WMI overhead** for process ranking when not expanded.
 - **Smart Resource Throttling**:
-  - When hidden in the System Tray (with `⚙` closed), polling automatically slows to `≥ 4s` and skips invisible WPF redraws, waking instantaneously when restored.
-  - SMART storage polling throttles to ~4.5s and pauses completely when the SSD section is hidden.
+  - When hidden in the System Tray (with Details closed), polling automatically slows to `≥ 4s` and skips invisible WPF redraws, waking instantaneously when restored.
+  - GPU & SMART storage polling skip hidden sections completely when Details is closed, and per-process CPU time queries are skipped when only a GPU or RAM inline drawer is expanded.
   - Drop shadow rendering is isolated on a sibling border layer so WPF never re-blurs dynamic telemetry text on each tick.
 
 ---
