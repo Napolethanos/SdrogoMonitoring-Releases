@@ -67,10 +67,10 @@ The main overlay stays compact by default and organizes live telemetry into **fi
 - **`—` Hide to System Tray**: Minimizes cleanly to the dark-themed tray icon (always hidden from `Alt+Tab` via `WS_EX_TOOLWINDOW`) and automatically slows background polling to save CPU.
 
 ### 2. GPU Section + Anti-Cheat Safe ETW FPS Bar
-- **Multi-GPU Aware**: Detects single or multi-GPU configurations (discrete GPU listed first, integrated GPU second), showing abbreviated name, load `%`, color-coded progress bar, and core temperature `°C`.
+- **Smart Dedicated-GPU Selection**: Automatically hides integrated GPUs whenever a discrete GPU is present (displaying only your dedicated GPU and skipping unnecessary iGPU sensor polling). On laptops or ARM64 devices with a single GPU (discrete or integrated), it always shows the available GPU.
 - **Automatic FPS & Frametime Strip**: Appears automatically at the bottom of the GPU card **only when a real 3D game or graphics app is rendering** — stays completely hidden on the desktop.
   - Powered by native Windows **ETW** (`DXGI` + `D3D9` + `DxgKrnl` via `Microsoft.Diagnostics.Tracing.TraceEvent`) — **zero DLL injection** and safe with anti-cheat systems.
-  - Intelligently filters out web browsers, `msedgewebview2`, Wallpaper Engine, Discord, Spotify, Office apps, and game launchers.
+  - Intelligently filters out web browsers, `msedgewebview2`, Wallpaper Engine, Discord, Spotify, Office apps, and game launchers — plus a built-in **`FPS Exclusions...`** dark dialog (from the right-click / tray menu) where you can type any process name (e.g., `OCCT`) or pick it in 1 click from recently FPS-detected & running apps.
   - Hover for session **Average**, **1% low**, and **0.1% low** FPS. Can be toggled off from the right-click menu (completely stops the ETW session for `0%` overhead).
 - **Expandable Drawer (`▾`)**: Reveals dedicated **VRAM** bar, **Power (`W`)**, **Hot Spot (`°C`)**, **Core Clock (`MHz`)**, **Fan speed (`RPM / %`)**, and live **Top 5 GPU Processes**.
 
@@ -165,7 +165,7 @@ Starting from **`v1.8.2`**, SdrogoMonitoring updates itself directly from this p
 Every release ships with a `SHA256SUMS.txt` file. To manually verify a downloaded executable in PowerShell:
 
 ```powershell
-Get-FileHash .\SdrogoMonitoring-v1.8.2.exe -Algorithm SHA256
+Get-FileHash .\SdrogoMonitoring-v1.8.3.exe -Algorithm SHA256
 ```
 
 Compare the output hash against the corresponding line in `SHA256SUMS.txt` from the release page.
@@ -175,8 +175,9 @@ Compare the output hash against the corresponding line in `SHA256SUMS.txt` from 
 ## Version History
 
 <details>
-<summary><strong>Click to expand release changelog (v1.8.2 → v1.0)</strong></summary>
+<summary><strong>Click to expand release changelog (v1.8.3 → v1.0)</strong></summary>
 
+- **v1.8.3**: Automatic dedicated-only GPU filtering when 2+ GPUs are detected (hiding the integrated GPU while always keeping the single available GPU on single-GPU / laptop / ARM64 systems) + Dark **`FPS Exclusions...`** dialog with manual input and a searchable picker of recently FPS-detected & running apps, persisted in `settings.json`.
 - **v1.8.2**: In-app GitHub Releases auto-updater (`x64`/`ARM64` auto-selection, streaming progress bar, PE + `SHA256SUMS.txt` integrity check, atomic swap + auto-restart, update badge `↑ vX.Y`).
 - **v1.8.1**: Major performance & rendering optimization (`SamplingCadencePolicy`, 4 MB Informational ETW session with dynamic start/stop, lazy WMI, 4s tray-hidden polling, separated `DropShadowEffect` layer).
 - **v1.8**: Rebrand to **SdrogoMonitoring**, version badge in header, and on-demand **Top 5 Processes (GPU / CPU / RAM)** in inline drawers and Tab 2 with `Group by app`.
