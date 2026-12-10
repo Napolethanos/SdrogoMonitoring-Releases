@@ -191,7 +191,7 @@ Compare the output hash against the corresponding line in `SHA256SUMS.txt` from 
 <summary><strong>Click to expand release changelog (v1.9.1 → v1.0)</strong></summary>
 
 - **v1.9.1**:
-  - **Per-GPU Top 5 Processes (`DxgiAdapterResolver`)**: Maps each WDDM counter LUID to its physical DXGI adapter (zero extra WMI queries) so multi-GPU setups show dedicated Top 5 process lists **per active GPU** both in Tab 2 (*Top Processes*) and in the widget's GPU drawer.
+  - **Per-GPU Top 5 Processes & Independent GPU Drawers (`DxgiAdapterResolver`)**: Maps each WDDM counter LUID to its physical DXGI adapter (zero extra WMI queries) so multi-GPU setups show dedicated Top 5 process lists **per active GPU** in Tab 2 (*Top Processes*) and give each GPU in the widget its own **independent `▾` drawer** with its own hardware details and Top 5 processes.
   - **Inline Update Status in Settings**: Clicking **Check now** in **Settings** reports checking / already up-to-date / errors directly inside the Updates card without spawning an extra dialog.
   - **Resource Optimizations**: Skips GPU hardware polling completely when the GPU section is hidden (and Details closed), skips per-process CPU time queries when only the GPU or RAM inline drawer is expanded, caches DXGI adapter LUIDs & WMI scope, and reuses process sampling buffers to cut GC allocations (`168/168` xUnit tests).
 - **v1.9**:
