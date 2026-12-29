@@ -7,12 +7,12 @@
 [![Latest Release](https://img.shields.io/github/v/release/Napolethanos/SdrogoMonitoring-Releases?style=for-the-badge&color=38BDF8&label=Latest%20Release)](https://github.com/Napolethanos/SdrogoMonitoring-Releases/releases/latest)
 [![Platform](https://img.shields.io/badge/Windows-10%20%2F%2011%20(x64%20%7C%20ARM64)-0F172A?style=for-the-badge&logo=windows&logoColor=38BDF8)](#download)
 
-[**Download Latest Version**](https://github.com/Napolethanos/SdrogoMonitoring-Releases/releases/latest) · [**What It Shows**](#what-it-shows) · [**Customize & Settings**](#customize--settings) · [**Changelog**](#version-history)
+[**Download v2.0**](https://github.com/Napolethanos/SdrogoMonitoring-Releases/releases/latest) · [**What It Shows**](#what-it-shows) · [**Minimal Mode**](#minimal-mode) · [**Customize & Settings**](#customize--settings) · [**Changelog**](#version-history)
 
 </div>
 
 <p align="center">
-  <img src="docs/images/hero-widget-overview.png" alt="SdrogoMonitoring Desktop Widget" width="100%">
+  <img src="docs/images/hero-widget-overview.png" alt="SdrogoMonitoring v2.0 Desktop Widget" width="100%">
 </p>
 
 ---
@@ -21,8 +21,8 @@
 
 No installer needed — just download one portable `.exe` from the [**Releases**](https://github.com/Napolethanos/SdrogoMonitoring-Releases/releases/latest) page and run it:
 
-- **Most PCs & Laptops (Intel / AMD)**: `SdrogoMonitoring-v1.9.3.exe`
-- **ARM64 Laptops (Snapdragon)**: `SdrogoMonitoring-v1.9.3-arm64.exe`
+- **Most PCs & Laptops (Intel / AMD)**: `SdrogoMonitoring-v2.0.exe`
+- **ARM64 Laptops (Snapdragon)**: `SdrogoMonitoring-v2.0-arm64.exe`
 
 > **How to start:** Put the `.exe` in any folder and double-click it. Accept the Windows administrator prompt so it can read hardware temperatures, drag the widget wherever you like, and click **`⚙`** to customize it or enable **Start with Windows**.
 
@@ -37,6 +37,20 @@ No installer needed — just download one portable `.exe` from the [**Releases**
 
 <p align="center">
   <img src="docs/images/modes-comparison.png" alt="Standard View, Compact Mode, and Expandable Drawers" width="100%">
+</p>
+
+---
+
+## Minimal Mode
+
+Need an even smaller overlay while gaming? Click the **inward-arrows** button in the top bar to shrink the widget into **Minimal Mode** (no progress bars, only GPU, CPU, RAM, and FPS/ms):
+
+- **Mini Vertical**: Ultra-compact 3-row card (no title, no game name — FPS and `ms` appear right on the GPU line while gaming).
+- **Horizontal HUD Bar**: Slim single-line bar for the top or bottom edge of your screen, including the active game name, FPS, and `ms`.
+- Switch between **Vertical ↔ Horizontal** in 1 click, or expand back to the main widget anytime. Your last chosen minimal layout and screen position are remembered automatically.
+
+<p align="center">
+  <img src="docs/images/minimal-mode-showcase.png" alt="SdrogoMonitoring v2.0 Minimal Mode — Mini Vertical and Horizontal HUD Bar" width="100%">
 </p>
 
 ---
@@ -75,9 +89,10 @@ SdrogoMonitoring checks for new versions on its own and shows a small green **`�
 ## Version History
 
 <details>
-<summary><strong>Click to view changelog (v1.9.3 → v1.8)</strong></summary>
+<summary><strong>Click to view changelog (v2.0 → v1.8)</strong></summary>
 
-- **v1.9.3**: Fixed the "Later" (*Più tardi*) button in the update dialog so cancelling never starts the update, and added Italian release notes inside the pre-update dialog while keeping GitHub in English.
+- **v2.0**: Added **Minimal Mode** with two switchable layouts (**Mini Vertical** without bars/title/game name + **Horizontal HUD Bar** with game name), inward-arrows toggle button in the header, and automatic memory for your last minimal view and screen position.
+- **v1.9.3**: Fixed the "Later" (*Più tardi*) button in the update dialog and added Italian release notes inside the pre-update window while keeping GitHub in English.
 - **v1.9.2**: Added RAM modules & frequency (`MHz`) in Full View (`⊟`) with a toggle in Customize Widget, plus an automatic **What's New** summary window after every update.
 - **v1.9.1**: Separate Top 5 processes per GPU when multiple GPUs are active, independent `▾` drawer for each GPU, and inline update status inside Settings.
 - **v1.9**: Clean `⚙` menu (no more hidden right-click menu), new Customize Widget window, compact dark Settings window, and fast ~180 KB delta updates.
