@@ -21,8 +21,8 @@
 
 No installer needed — just download one portable `.exe` from the [**Releases**](https://github.com/Napolethanos/SdrogoMonitoring-Releases/releases/latest) page and run it:
 
-- **Most PCs & Laptops (Intel / AMD)**: `SdrogoMonitoring-v1.9.2.exe`
-- **ARM64 Laptops (Snapdragon)**: `SdrogoMonitoring-v1.9.2-arm64.exe`
+- **Most PCs & Laptops (Intel / AMD)**: `SdrogoMonitoring-v1.9.3.exe`
+- **ARM64 Laptops (Snapdragon)**: `SdrogoMonitoring-v1.9.3-arm64.exe`
 
 > **How to start:** Put the `.exe` in any folder and double-click it. Accept the Windows administrator prompt so it can read hardware temperatures, drag the widget wherever you like, and click **`⚙`** to customize it or enable **Start with Windows**.
 
@@ -75,8 +75,9 @@ SdrogoMonitoring checks for new versions on its own and shows a small green **`�
 ## Version History
 
 <details>
-<summary><strong>Click to view changelog (v1.9.2 → v1.8)</strong></summary>
+<summary><strong>Click to view changelog (v1.9.3 → v1.8)</strong></summary>
 
+- **v1.9.3**: Fixed the "Later" (*Più tardi*) button in the update dialog so cancelling never starts the update, and added Italian release notes inside the pre-update dialog while keeping GitHub in English.
 - **v1.9.2**: Added RAM modules & frequency (`MHz`) in Full View (`⊟`) with a toggle in Customize Widget, plus an automatic **What's New** summary window after every update.
 - **v1.9.1**: Separate Top 5 processes per GPU when multiple GPUs are active, independent `▾` drawer for each GPU, and inline update status inside Settings.
 - **v1.9**: Clean `⚙` menu (no more hidden right-click menu), new Customize Widget window, compact dark Settings window, and fast ~180 KB delta updates.
