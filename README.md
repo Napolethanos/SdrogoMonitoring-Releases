@@ -61,8 +61,8 @@ Grab the latest binary for your architecture from the [**Releases**](https://git
 The main overlay stays compact by default and organizes live telemetry into **five clear blocks**:
 
 ### 1. Header Bar & Quick Controls
-- **Live Status Dot + Version Badge**: Displays `SDROGO MONITORING` alongside the current version pill (`v1.9.1`). When a newer release is published here, a subtle emerald **`⬆ vX.Y`** pill replaces it for 1-click updating.
-- **`⊟ / ⊞` Super Compact Mode**: Instantly hides RAM DIMM details and the SSD section (closing open drawers) to leave only GPU, CPU, and RAM usage.
+- **Live Status Dot + Version Badge**: Displays `SDROGO MONITORING` alongside the current version pill (`v1.9.2`). When a newer release is published here, a subtle emerald **`⬆ vX.Y`** pill replaces it for 1-click updating.
+- **`⊟ / ⊞` Super Compact Mode**: Instantly hides RAM module/DIMM details and the SSD section (closing open drawers) to leave only GPU, CPU, and RAM usage.
 - **`📌` Always on Top**: Keeps the overlay above windows and borderless games, protected by an independent 2-second Win32 visibility & Z-order watchdog.
 - **`🔒` Lock Position**: Prevents accidental dragging once positioned.
 - **`⚙` Unified Dark Menu**: Opens a clean 4-item dark dropdown menu (**Details, Processes & Charts...**, **Customize Widget...**, **Settings...**, and **Exit** — no hidden right-click menu on the widget).
@@ -82,9 +82,8 @@ The main overlay stays compact by default and organizes live telemetry into **fi
 
 ### 4. RAM Section
 - Reports true physical memory usage via Win32 `GlobalMemoryStatusEx` (excluding virtual/commit memory), with `Used / Total GB`, `%`, and progress bar.
-- **Desktops with SPD/TSOD Thermal Sensors**: Lists individual memory sticks (`DIMM #1`, `DIMM #3`, ...) with per-stick temperature `°C` and session `Min / Max` tooltips.
-- **Laptops & ARM64 without DIMM Sensors**: Automatically replaces empty sensor rows with a crisp hardware summary from `Win32_PhysicalMemory` (e.g., `2×16 GB • LPDDR5 • 6400 MHz`).
-- **Expandable Drawer (`▾`)**: Shows live **Top 5 RAM Processes** by Working Set.
+- **Modules & Frequency (`MHz`) + Per-DIMM Temperatures (Full View `⊟`)**: When Full View is active, displays the real cached `Win32_PhysicalMemory` configuration & speed (`Moduli: 2×16 GB • DDR5` + `6000 MHz` pill, zero extra CPU overhead) together with individual DDR5/DDR4 DIMM thermal sensors (`DIMM #1`, `DIMM #3`, ...) — or cleanly by itself on laptops & ARM64 without DIMM sensors. Individually toggleable in **Customize Widget**.
+- **Expandable Drawer (`▾`)**: Dedicated to live **Top 5 RAM Processes** by Working Set.
 
 ### 5. SSD / Storage Section
 - Lists every connected NVMe and SATA drive (individually toggleable in **Customize Widget**) with its **Windows drive letter (`C:`, `D:`, ...)**, model name, and live temperature `°C`.
@@ -99,7 +98,7 @@ The main overlay stays compact by default and organizes live telemetry into **fi
   <img src="docs/images/modes-comparison.png" alt="Standard View, Super Compact Mode, and Expanded Inline Drawers" width="100%">
 </p>
 
-- **Standard View**: Balanced desktop view with GPU, CPU, RAM DIMM temperatures, and all SSDs.
+- **Standard View**: Balanced desktop view with GPU, CPU, RAM modules/frequency & DIMM temperatures, and all SSDs.
 - **Super Compact Mode (`⊟ / ⊞`)**: One-click minimalist overlay keeping only GPU (`%`, `°C`, `FPS`), CPU (`%`, `°C`), and RAM (`GB`, `%`) — persisted across reboots. For fine-grained control over every section, metric, GPU, and SSD, open **`⚙ → Customize Widget...`**.
 - **On-Demand Inline Drawers (`▾`)**: Closed by default so the widget stays sleek and consumes **0% extra CPU/WMI overhead** for process ranking when not expanded.
 - **Smart Resource Throttling**:
@@ -112,10 +111,10 @@ The main overlay stays compact by default and organizes live telemetry into **fi
 ## Granular Customization, Settings & Per-GPU Processes
 
 <p align="center">
-  <img src="docs/images/customization-and-settings.png" alt="SdrogoMonitoring v1.9.1 — Customize Widget, Compact Settings, Binary Delta Updates & Per-GPU Top Processes" width="100%">
+  <img src="docs/images/customization-and-settings.png" alt="SdrogoMonitoring v1.9.2 — Customize Widget, Compact Settings, Binary Delta Updates & Per-GPU Top Processes" width="100%">
 </p>
 
-- **Customize Widget (`⚙ → Customize Widget...`)**: Per-component cards (**GPU & FPS**, **CPU**, **RAM**, **SSD / Storage**) letting you toggle whole sections, individual metrics (`Usage %`, `Temperature °C`, `Capacity GB`, `DIMM details`, `Free / Total space`), individual GPUs (dedicated + integrated), individual SSD drives, and the ETW FPS counter + `FPS Exclusions...` dialog.
+- **Customize Widget (`⚙ → Customize Widget...`)**: Per-component cards (**GPU & FPS**, **CPU**, **RAM**, **SSD / Storage**) letting you toggle whole sections, individual metrics (`Usage %`, `Temperature °C`, `Capacity GB`, `Modules & Speed (MHz)`, `DIMM details`, `Free / Total space`), individual GPUs (dedicated + integrated), individual SSD drives, and the ETW FPS counter + `FPS Exclusions...` dialog.
 - **Compact Dark Settings (`⚙ → Settings...`)**: Live opacity slider (`40%–100%`), quick refresh interval pills (`1s`–`5s`), UAC-free **Start with Windows** switch, and **inline update status** (no extra popup when already up to date).
 - **Per-GPU Top Processes (DXGI LUID)**: When 2 or more GPUs are enabled, SdrogoMonitoring automatically maps each WDDM counter `luid_0x...` to its physical DXGI adapter and separates Top 5 GPU processes **card-by-card per GPU** with zero extra WMI queries.
 
@@ -179,7 +178,7 @@ SdrogoMonitoring updates itself directly from this public GitHub Releases reposi
 Every release ships with a `SHA256SUMS.txt` file. To manually verify a downloaded executable in PowerShell:
 
 ```powershell
-Get-FileHash .\SdrogoMonitoring-v1.9.1.exe -Algorithm SHA256
+Get-FileHash .\SdrogoMonitoring-v1.9.2.exe -Algorithm SHA256
 ```
 
 Compare the output hash against the corresponding line in `SHA256SUMS.txt` from the release page.
@@ -189,8 +188,11 @@ Compare the output hash against the corresponding line in `SHA256SUMS.txt` from 
 ## Version History
 
 <details>
-<summary><strong>Click to expand release changelog (v1.9.1 → v1.0)</strong></summary>
+<summary><strong>Click to expand release changelog (v1.9.2 → v1.0)</strong></summary>
 
+- **v1.9.2**:
+  - **RAM Modules & Frequency (`MHz`) in Full View (`⊟`)**: Displays the real cached `Win32_PhysicalMemory` configuration & speed (`Moduli: 2×16 GB • DDR5` + `6000 MHz` badge, zero extra CPU/WMI overhead) above DIMM thermal sensors whenever Full View is enabled, keeping the main RAM line clean without repetition and the `▾` drawer dedicated to Top 5 RAM processes.
+  - **Customize Widget Toggle**: Added **`Modules & Speed (MHz)`** (`ShowRamSpeed`, enabled by default, persisted in `settings.json` and included in **↺ Defaults**) inside the RAM customization card (`174/174` xUnit tests).
 - **v1.9.1**:
   - **Per-GPU Top 5 Processes & Independent GPU Drawers (`DxgiAdapterResolver`)**: Maps each WDDM counter LUID to its physical DXGI adapter (zero extra WMI queries) so multi-GPU setups show dedicated Top 5 process lists **per active GPU** in Tab 2 (*Top Processes*) and give each GPU in the widget its own **independent `▾` drawer** with its own hardware details and Top 5 processes.
   - **Inline Update Status in Settings**: Clicking **Check now** in **Settings** reports checking / already up-to-date / errors directly inside the Updates card without spawning an extra dialog.
