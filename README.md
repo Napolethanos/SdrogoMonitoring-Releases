@@ -7,12 +7,12 @@
 [![Latest Release](https://img.shields.io/github/v/release/Napolethanos/SdrogoMonitoring-Releases?style=for-the-badge&color=38BDF8&label=Latest%20Release)](https://github.com/Napolethanos/SdrogoMonitoring-Releases/releases/latest)
 [![Platform](https://img.shields.io/badge/Windows-10%20%2F%2011%20(x64%20%7C%20ARM64)-0F172A?style=for-the-badge&logo=windows&logoColor=38BDF8)](#download)
 
-[**Download v2.0**](https://github.com/Napolethanos/SdrogoMonitoring-Releases/releases/latest) · [**What It Shows**](#what-it-shows) · [**Minimal Mode**](#minimal-mode) · [**Customize & Settings**](#customize--settings) · [**Changelog**](#version-history)
+[**Download v2.1**](https://github.com/Napolethanos/SdrogoMonitoring-Releases/releases/latest) · [**What It Shows**](#what-it-shows) · [**Minimal Mode**](#minimal-mode) · [**Customize & OLED Care**](#customize--oled-care) · [**Changelog**](#version-history)
 
 </div>
 
 <p align="center">
-  <img src="docs/images/hero-widget-overview.png" alt="SdrogoMonitoring v2.0 Desktop Widget" width="100%">
+  <img src="docs/images/hero-widget-overview.png" alt="SdrogoMonitoring v2.1 Desktop Widget" width="100%">
 </p>
 
 ---
@@ -21,8 +21,8 @@
 
 No installer needed — just download one portable `.exe` from the [**Releases**](https://github.com/Napolethanos/SdrogoMonitoring-Releases/releases/latest) page and run it:
 
-- **Most PCs & Laptops (Intel / AMD)**: `SdrogoMonitoring-v2.0.exe`
-- **ARM64 Laptops (Snapdragon)**: `SdrogoMonitoring-v2.0-arm64.exe`
+- **Most PCs & Laptops (Intel / AMD)**: `SdrogoMonitoring-v2.1.exe`
+- **ARM64 Laptops (Snapdragon)**: `SdrogoMonitoring-v2.1-arm64.exe`
 
 > **How to start:** Put the `.exe` in any folder and double-click it. Accept the Windows administrator prompt so it can read hardware temperatures, drag the widget wherever you like, and click **`⚙`** to customize it or enable **Start with Windows**.
 
@@ -47,24 +47,27 @@ Need an even smaller overlay while gaming? Click the **inward-arrows** button in
 
 - **Mini Vertical**: Ultra-compact 3-row card (no title, no game name — FPS and `ms` appear right on the GPU line while gaming).
 - **Horizontal HUD Bar**: Slim single-line bar for the top or bottom edge of your screen, including the active game name, FPS, and `ms`.
+- **Resizable (`75% – 150%`)**: Make both minimal views larger or smaller together from **Customize Widget**, or resize on the fly with **`Shift + Mouse Wheel`**.
 - Switch between **Vertical ↔ Horizontal** in 1 click, or expand back to the main widget anytime. Your last chosen minimal layout and screen position are remembered automatically.
 
 <p align="center">
-  <img src="docs/images/minimal-mode-showcase.png" alt="SdrogoMonitoring v2.0 Minimal Mode — Mini Vertical and Horizontal HUD Bar" width="100%">
+  <img src="docs/images/minimal-mode-showcase.png" alt="SdrogoMonitoring v2.1 Minimal Mode — Mini Vertical, Horizontal HUD Bar, Scaling and OLED Pure Black" width="100%">
 </p>
 
 ---
 
-## Customize & Settings
+## Customize & OLED Care
 
 Everything is accessible from the **`⚙`** button in the top-right corner of the widget:
 
-- **Customize Widget**: Turn any section on or off, choose individual metrics (usage, temperature, RAM speed, free space), pick which GPUs or SSDs to show, and manage FPS exclusions.
-- **Settings**: Adjust widget transparency, update speed (`1s`–`5s`), toggle **Start with Windows**, and check for updates.
+- **Customize Widget**: Resize Minimal views (`75% – 150%`), turn any section on or off, choose individual metrics (usage, temperature, RAM speed, free space), pick which GPUs or SSDs to show, and manage FPS exclusions.
+- **Settings & OLED Care**: Adjust transparency, update speed (`1s`–`5s`), toggle **Start with Windows**, check for updates, and enable built-in **OLED burn-in protection**:
+  - **Automatic Pixel Drift**: Gently shifts the widget by 4 px every 2 minutes within a small ~24 px area — works even when locked and never changes your saved position.
+  - **OLED Pure Black Theme**: Switches the background to true `#000000` (turned-off OLED pixels), removes bright borders, and softens text brightness across every view.
 - **Details, Processes & Charts**: Open a larger live window with real-time graphs, session peaks, fan speeds, and Top 5 apps for each GPU, CPU, and RAM.
 
 <p align="center">
-  <img src="docs/images/customization-and-settings.png" alt="Customize Widget, Settings, and Per-GPU Top Processes" width="100%">
+  <img src="docs/images/customization-and-settings.png" alt="Customize Widget, Minimal Scale, Settings with OLED Care, and Per-GPU Top Processes" width="100%">
 </p>
 
 <p align="center">
@@ -77,7 +80,7 @@ Everything is accessible from the **`⚙`** button in the top-right corner of th
 
 SdrogoMonitoring checks for new versions on its own and shows a small green **`⬆ vX.Y`** badge when an update is ready.
 
-- Updates download only the tiny changed part (**~180 KB** instead of the full app), verify the file automatically, and restart the app for you while keeping all your settings.
+- Updates download only the tiny changed part (**~185 KB** instead of the full app), verify the file automatically, and restart the app for you while keeping all your settings.
 - After every update, a quick **What's New** window pops up so you immediately know what changed.
 
 <p align="center">
@@ -89,8 +92,9 @@ SdrogoMonitoring checks for new versions on its own and shows a small green **`�
 ## Version History
 
 <details>
-<summary><strong>Click to view changelog (v2.0 → v1.8)</strong></summary>
+<summary><strong>Click to view changelog (v2.1 → v1.8)</strong></summary>
 
+- **v2.1**: Added **OLED Care** in Settings (**Automatic Pixel Drift** + **OLED Pure Black `#000000` theme**), plus a global **Minimal Mode size slider (`75% – 150%`)** in Customize Widget (and quick **`Shift + Mouse Wheel`** resizing in Minimal Mode).
 - **v2.0**: Added **Minimal Mode** with two switchable layouts (**Mini Vertical** without bars/title/game name + **Horizontal HUD Bar** with game name), inward-arrows toggle button in the header, and automatic memory for your last minimal view and screen position.
 - **v1.9.3**: Fixed the "Later" (*Più tardi*) button in the update dialog and added Italian release notes inside the pre-update window while keeping GitHub in English.
 - **v1.9.2**: Added RAM modules & frequency (`MHz`) in Full View (`⊟`) with a toggle in Customize Widget, plus an automatic **What's New** summary window after every update.
