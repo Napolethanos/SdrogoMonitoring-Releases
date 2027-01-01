@@ -7,12 +7,12 @@
 [![Latest Release](https://img.shields.io/github/v/release/Napolethanos/SdrogoMonitoring-Releases?style=for-the-badge&color=38BDF8&label=Latest%20Release)](https://github.com/Napolethanos/SdrogoMonitoring-Releases/releases/latest)
 [![Platform](https://img.shields.io/badge/Windows-10%20%2F%2011%20(x64%20%7C%20ARM64)-0F172A?style=for-the-badge&logo=windows&logoColor=38BDF8)](#download)
 
-[**Download v2.1**](https://github.com/Napolethanos/SdrogoMonitoring-Releases/releases/latest) · [**What It Shows**](#what-it-shows) · [**Minimal Mode**](#minimal-mode) · [**Customize & OLED Care**](#customize--oled-care) · [**Changelog**](#version-history)
+[**Download v2.1.1**](https://github.com/Napolethanos/SdrogoMonitoring-Releases/releases/latest) · [**What It Shows**](#what-it-shows) · [**Minimal Mode**](#minimal-mode) · [**Customize & OLED Care**](#customize--oled-care) · [**Changelog**](#version-history)
 
 </div>
 
 <p align="center">
-  <img src="docs/images/hero-widget-overview.png" alt="SdrogoMonitoring v2.1 Desktop Widget" width="100%">
+  <img src="docs/images/hero-widget-overview.png" alt="SdrogoMonitoring v2.1.1 Desktop Widget" width="100%">
 </p>
 
 ---
@@ -21,8 +21,8 @@
 
 No installer needed — just download one portable `.exe` from the [**Releases**](https://github.com/Napolethanos/SdrogoMonitoring-Releases/releases/latest) page and run it:
 
-- **Most PCs & Laptops (Intel / AMD)**: `SdrogoMonitoring-v2.1.exe`
-- **ARM64 Laptops (Snapdragon)**: `SdrogoMonitoring-v2.1-arm64.exe`
+- **Most PCs & Laptops (Intel / AMD)**: `SdrogoMonitoring-v2.1.1.exe`
+- **ARM64 Laptops (Snapdragon)**: `SdrogoMonitoring-v2.1.1-arm64.exe`
 
 > **How to start:** Put the `.exe` in any folder and double-click it. Accept the Windows administrator prompt so it can read hardware temperatures, drag the widget wherever you like, and click **`⚙`** to customize it or enable **Start with Windows**.
 
@@ -30,8 +30,8 @@ No installer needed — just download one portable `.exe` from the [**Releases**
 
 ## What It Shows
 
-- **GPU & In-Game FPS**: Usage, temperature, and an automatic **FPS counter** that only appears while gaming (safe with anti-cheat, with an easy list to exclude apps like `OCCT`). Click **`▾`** on any GPU to see VRAM, power, fans, and its Top 5 apps.
-- **CPU**: Usage and temperature at a glance. Click **`▾`** for power, clock speed, and Top 5 CPU apps.
+- **GPU & In-Game FPS**: Usage, temperature, and an automatic **FPS counter** that only appears while gaming (safe with anti-cheat, with an easy list to exclude apps like `OCCT`). In Full View (**`⊟`**), it also shows VRAM, power, Hot Spot, core clock, and fan speed automatically. Click **`▾`** on any GPU for its Top 5 apps.
+- **CPU**: Usage and temperature at a glance, plus power, clock speed, and VCore automatically in Full View (**`⊟`**). Click **`▾`** for Top 5 CPU apps.
 - **RAM**: Used and total memory. In Full View (**`⊟`**), it also shows your RAM modules, speed (`MHz`), and individual stick temperatures. Click **`▾`** for Top 5 RAM apps.
 - **SSD / Storage**: Every drive with its letter (`C:`, `D:`, ...), temperature, and free space matching Windows File Explorer. Click **`▾`** for drive health and read/write speed.
 
@@ -51,7 +51,7 @@ Need an even smaller overlay while gaming? Click the **inward-arrows** button in
 - Switch between **Vertical ↔ Horizontal** in 1 click, or expand back to the main widget anytime. Your last chosen minimal layout and screen position are remembered automatically.
 
 <p align="center">
-  <img src="docs/images/minimal-mode-showcase.png" alt="SdrogoMonitoring v2.1 Minimal Mode — Mini Vertical, Horizontal HUD Bar, Scaling and OLED Pure Black" width="100%">
+  <img src="docs/images/minimal-mode-showcase.png" alt="SdrogoMonitoring v2.1.1 Minimal Mode — Mini Vertical, Horizontal HUD Bar, Scaling and OLED Pure Black" width="100%">
 </p>
 
 ---
@@ -80,7 +80,7 @@ Everything is accessible from the **`⚙`** button in the top-right corner of th
 
 SdrogoMonitoring checks for new versions on its own and shows a small green **`⬆ vX.Y`** badge when an update is ready.
 
-- Updates download only the tiny changed part (**~185 KB** instead of the full app), verify the file automatically, and restart the app for you while keeping all your settings.
+- Updates download only the tiny changed part (**~190 KB** instead of the full app), verify the file automatically, and restart the app for you while keeping all your settings.
 - After every update, a quick **What's New** window pops up so you immediately know what changed.
 
 <p align="center">
@@ -92,8 +92,9 @@ SdrogoMonitoring checks for new versions on its own and shows a small green **`�
 ## Version History
 
 <details>
-<summary><strong>Click to view changelog (v2.1 → v1.8)</strong></summary>
+<summary><strong>Click to view changelog (v2.1.1 → v1.8)</strong></summary>
 
+- **v2.1.1**: **Full View (`⊟`)** now also displays GPU hardware specs (VRAM, Power, Hot Spot, Core, Fans) and CPU specs (Power, Clock, VCore) automatically alongside RAM and SSDs — leaving the **`▾`** drawers on GPU, CPU, and RAM cleanly focused on **Top 5 Apps** only, plus darker sub-panels in OLED Pure Black mode.
 - **v2.1**: Added **OLED Care** in Settings (**Automatic Pixel Drift** + **OLED Pure Black `#000000` theme**), plus a global **Minimal Mode size slider (`75% – 150%`)** in Customize Widget (and quick **`Shift + Mouse Wheel`** resizing in Minimal Mode).
 - **v2.0**: Added **Minimal Mode** with two switchable layouts (**Mini Vertical** without bars/title/game name + **Horizontal HUD Bar** with game name), inward-arrows toggle button in the header, and automatic memory for your last minimal view and screen position.
 - **v1.9.3**: Fixed the "Later" (*Più tardi*) button in the update dialog and added Italian release notes inside the pre-update window while keeping GitHub in English.
