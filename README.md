@@ -7,12 +7,12 @@
 [![Latest Release](https://img.shields.io/github/v/release/Napolethanos/SdrogoMonitoring-Releases?style=for-the-badge&color=38BDF8&label=Latest%20Release)](https://github.com/Napolethanos/SdrogoMonitoring-Releases/releases/latest)
 [![Platform](https://img.shields.io/badge/Windows-10%20%2F%2011%20(x64%20%7C%20ARM64)-0F172A?style=for-the-badge&logo=windows&logoColor=38BDF8)](#download)
 
-[**Download v2.1.1**](https://github.com/Napolethanos/SdrogoMonitoring-Releases/releases/latest) · [**What It Shows**](#what-it-shows) · [**Minimal Mode**](#minimal-mode) · [**Customize & OLED Care**](#customize--oled-care) · [**Changelog**](#version-history)
+[**Download v2.1.2**](https://github.com/Napolethanos/SdrogoMonitoring-Releases/releases/latest) · [**What It Shows**](#what-it-shows) · [**Minimal Mode**](#minimal-mode) · [**Customize & OLED Care**](#customize--oled-care) · [**Changelog**](#version-history)
 
 </div>
 
 <p align="center">
-  <img src="docs/images/hero-widget-overview.png" alt="SdrogoMonitoring v2.1.1 Desktop Widget" width="100%">
+  <img src="docs/images/hero-widget-overview.png" alt="SdrogoMonitoring v2.1.2 Desktop Widget" width="100%">
 </p>
 
 ---
@@ -21,8 +21,8 @@
 
 No installer needed — just download one portable `.exe` from the [**Releases**](https://github.com/Napolethanos/SdrogoMonitoring-Releases/releases/latest) page and run it:
 
-- **Most PCs & Laptops (Intel / AMD)**: `SdrogoMonitoring-v2.1.1.exe`
-- **ARM64 Laptops (Snapdragon)**: `SdrogoMonitoring-v2.1.1-arm64.exe`
+- **Most PCs & Laptops (Intel / AMD)**: `SdrogoMonitoring-v2.1.2.exe`
+- **ARM64 Laptops (Snapdragon)**: `SdrogoMonitoring-v2.1.2-arm64.exe`
 
 > **How to start:** Put the `.exe` in any folder and double-click it. Accept the Windows administrator prompt so it can read hardware temperatures, drag the widget wherever you like, and click **`⚙`** to customize it or enable **Start with Windows**.
 
@@ -51,7 +51,7 @@ Need an even smaller overlay while gaming? Click the **inward-arrows** button in
 - Switch between **Vertical ↔ Horizontal** in 1 click, or expand back to the main widget anytime. Your last chosen minimal layout and screen position are remembered automatically.
 
 <p align="center">
-  <img src="docs/images/minimal-mode-showcase.png" alt="SdrogoMonitoring v2.1.1 Minimal Mode — Mini Vertical, Horizontal HUD Bar, Scaling and OLED Pure Black" width="100%">
+  <img src="docs/images/minimal-mode-showcase.png" alt="SdrogoMonitoring v2.1.2 Minimal Mode — Mini Vertical, Horizontal HUD Bar, Scaling and OLED Pure Black" width="100%">
 </p>
 
 ---
@@ -92,8 +92,9 @@ SdrogoMonitoring checks for new versions on its own and shows a small green **`�
 ## Version History
 
 <details>
-<summary><strong>Click to view changelog (v2.1.1 → v1.8)</strong></summary>
+<summary><strong>Click to view changelog (v2.1.2 → v1.8)</strong></summary>
 
+- **v2.1.2**: Fixed an issue where turning off **DIMM sticks/temps** (while SSD was hidden) also hid GPU/CPU hardware details and RAM **Modules & Speed (`MHz`)**. The **Compact / Full View (`⊞`/`⊟`)** button is now independent and keeps all your Customize Widget choices intact.
 - **v2.1.1**: **Full View (`⊟`)** now also displays GPU hardware specs (VRAM, Power, Hot Spot, Core, Fans) and CPU specs (Power, Clock, VCore) automatically alongside RAM and SSDs — leaving the **`▾`** drawers on GPU, CPU, and RAM cleanly focused on **Top 5 Apps** only, plus darker sub-panels in OLED Pure Black mode.
 - **v2.1**: Added **OLED Care** in Settings (**Automatic Pixel Drift** + **OLED Pure Black `#000000` theme**), plus a global **Minimal Mode size slider (`75% – 150%`)** in Customize Widget (and quick **`Shift + Mouse Wheel`** resizing in Minimal Mode).
 - **v2.0**: Added **Minimal Mode** with two switchable layouts (**Mini Vertical** without bars/title/game name + **Horizontal HUD Bar** with game name), inward-arrows toggle button in the header, and automatic memory for your last minimal view and screen position.
